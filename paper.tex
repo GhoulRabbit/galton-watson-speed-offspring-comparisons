@@ -1,0 +1,913 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pgf}{\preceq_{\rm pgf}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\hypersetup{pdftitle={Offspring comparisons for the speed of biased random walk on Galton-Watson trees},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Offspring comparisons for the speed of biased\\
+random walk on Galton--Watson trees\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\begin{abstract}
+We answer the question of Ben Arous, Fribergh and Sidoravicius on stochastic domination of offspring laws throughout the transient regime, and determine exactly how far this comparison extends to probability generating functions. With parent weight $\lambda$ and minimum offspring at least $d$, generating function order implies speed order for all leafless laws exactly when $\lambda\le d^2/(2d-1)$. Beyond this threshold there are strict reversals even for pairs with identical moments of every positive integer order. A comparison of real moments gives the exact speed supremum at a prescribed fractional moment of a transformed escape probability. To construct reversals we compute the first variation of speed in total variation distance and identify its sign at the bottom of the escape distribution. The same formula transfers strict negativity of the bias derivative from finite to infinite mean.
+\end{abstract}
+
+\section{Speed comparisons and the sharp threshold}
+
+At a vertex of a Galton--Watson tree with $k$ children, assign weight $\lambda>0$ to the parent and weight one to each child. At the root choose a child uniformly. Let $p=(p_k)_{k\ge1}$ be the offspring law, write $\nu$ for a variable of law $p$, and put
+\[
+ m_p=\E_p\nu,\qquad f_p(z)=\E_p z^\nu,\qquad
+ v_p(\lambda)=\lim_{n\to\infty}\frac{|W_n|}{n},
+\]
+where $W_n$ is the position of the walk and $|W_n|$ its distance from the root. The mean can be infinite but individual degrees are finite almost surely. Section~\ref{sec:speed} proves the speed formula for $0<\lambda<m_p$, including infinite mean.
+
+Ben Arous, Fribergh and Sidoravicius \cite[p.~3]{BAFS} asked whether increasing the offspring law in stochastic order increases the speed. See also Ben Arous and Fribergh \cite[Question~3.5]{BF}. Mehrdad, Sen and Zhu \cite[Theorem~1]{MSZ} proved strict comparison when the outward bias $1/\lambda$ exceeds a threshold depending on the two laws. We obtain the full comparison.
+
+\begin{theorem}\label{th:st}
+Suppose $p\st q$, that is, the two offspring numbers admit a coupling with $\nu_p\le\nu_q$ almost surely. If $p\ne q$, then
+\[
+ \begin{cases}
+                   v_p(\lambda)<v_q(\lambda) & (0<\lambda<m_q),\\
+                   v_p(\lambda)=v_q(\lambda)=0 & (\lambda\ge m_q).
+ \end{cases}
+\]
+\end{theorem}
+
+Stochastic order implies the probability generating function order
+\[
+ p\pgf q\quad\Longleftrightarrow\quad
+ f_p(z)\ge f_q(z)\quad(0<z<1).
+\]
+This order, used for example by Johnson and Junge \cite{JJ}, allows a comparison at equal mean. A variable taking $d$ and $d+2$ with equal probabilities precedes the constant $d+1$. In general $m_p\le m_q$ by taking $z\uparrow1$ in the order of $(1-f(z))/(1-z)$. The next theorem gives both the uniform threshold and a criterion depending on the speed of the first law.
+
+\begin{theorem}\label{th:pgf}
+Fix an integer $d\ge1$ and consider laws supported on $\{d,d+1,\ldots\}$.
+\begin{enumerate}
+\item The implication
+\[
+  p\pgf q,\quad p\ne q,\quad \lambda<m_p
+         \quad\Longrightarrow\quad v_p(\lambda)<v_q(\lambda)
+\]
+holds for every such pair if and only if
+\[
+                           \lambda\le\frac{d^2}{2d-1}.
+\]
+\item More precisely, for $1<\lambda<m_p$ put
+\[
+             c_d(\lambda)=\frac{(d-1)(d-\lambda)_+}{d(\lambda-1)} .
+\]
+If $v_p(\lambda)\le c_d(\lambda)$, every distinct $q$ above $p$ in generating function order has strictly greater speed. If $p_d>0$ and $v_p(\lambda)>c_d(\lambda)$, every total variation neighborhood of $p$ contains two laws $r,s$ with minimum $d$ such that
+\[
+       r\pgf s,\qquad \lambda<m_r,\qquad v_r(\lambda)>v_s(\lambda).
+\]
+In the latter case we can take $r=p$ whenever $\sum_{k:p_k>0}1/k=\infty$, in particular for full support.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{th:mom}
+In the neighborhood assertion of Theorem~\ref{th:pgf} the pair may be chosen with finite support and equal integer moments through any prescribed positive order. It may also be chosen with identical moments of all positive integer orders and
+\[
+             r_k+s_k\le C\exp\!\left(-\frac{c\sqrt k}{(\log(e+k))^\gamma}\right)
+                \qquad(k\ge1)
+\]
+for any prescribed $\gamma>1$. The threshold is sharp. At $\gamma=1$ this estimate and equality of all integer moments force the two laws to agree.
+\end{theorem}
+
+These two choices allow both laws to vary. When $d=1$, every $\lambda>1$ admits reversals arbitrarily close to \emph{every} transient law with $p_1>0$. Thus even a small probability of a long chain of unary vertices changes the comparison question.
+
+Theorem~\ref{th:st} for $\lambda>1$ in the common transient range is a short consequence of the geometric comparison and power series of \cite[Lemmas~3.2--3.3]{Kort}. Those estimates were developed for the separate problem of varying the bias at fixed offspring law. We strengthen the geometric comparison to all real orders and obtain a family of statistics monotone in both parameters. With $X$ the escape probability from the root to infinity before hitting an added parent, put
+\[
+ U=\frac X{\lambda-1+X},\qquad b_p(s,\lambda)=
+                  \frac{(\lambda^s-1)\E_p U^s}{1-\E_p U^s}.
+\]
+This parameter matches the $s$th moment of $U$ to that of $\lambda^{-G}$ for a geometric variable $G$ on the positive integers.
+
+\begin{theorem}\label{th:real}
+For $s>0$ and $1<\lambda<m_p$,
+\[
+            \lambda\log\lambda\,\partial_\lambda b_p(s,\lambda)
+                   \le s\,\partial_s b_p(s,\lambda)<0 .
+\]
+At fixed $s,\lambda$ the statistic is strictly increasing in stochastic order of the offspring law. For $0<s\le1$ this holds even in generating function order. For every $0<s\le1$ and $0<b<1$ the exact speed supremum under the constraint $b_p(s,\lambda)=b$ is
+\[
+   v_*(b,\lambda)=\frac{(\lambda-1) A}{2\lambda-(1+\lambda)A},
+   \qquad
+   A=\sum_{j\ge1}\frac{b(1-b)^{j-1}j}{1+\lambda+\cdots+\lambda^{j-1}}.
+\]
+It is strictly less than $b$ and is approached by two-point offspring laws. For $s=1$ one also has $v_p(\lambda)\ge b/(2-b)$, with equality exactly for a constant offspring number.
+\end{theorem}
+
+For generating functions, iteration of the tree recursion gives a Laplace transform comparison of escape probabilities. It is tempting to substitute it directly into the speed formula. The obstruction is that the derivative of its kernel can have either sign. We show that the sign at the lowest possible escape is decisive, even after accounting for the effect of changing the law at \emph{all} generations.
+
+A further application concerns the bias problem of Lyons, Pemantle and Peres \cite[Section~6]{LPP}. For finite mean the strict monotonicity theorem was obtained independently in \cite{Ma,Kort}, with a strictly negative derivative throughout the open interval in \cite[Theorem~1.1]{Kort}. We extend the derivative conclusion.
+
+\begin{theorem}\label{th:bias}
+For every leafless law of infinite mean the speed is continuously differentiable and
+\[
+                     v_p'(\lambda)<0\qquad(0<\lambda<\infty).
+\]
+\end{theorem}
+
+Truncation yields a weak derivative inequality. To rule out equality we vary the masses of two atoms of the offspring distribution. A zero of the bias derivative then forces infinitely many vanishing Laplace integrals. Analyticity in a transform variable and the contribution of escapes close to one contradict these equalities. This argument uses the finite-mean monotonicity theorem, including its computer-assisted range. The offspring comparisons in Theorems~\ref{th:st}--\ref{th:real} are purely analytic and independent of that theorem. Section~\ref{sec:marked} proves a strictly negative bias derivative for the extremal model giving $v_*$ and removes a restriction on the density of marks in a theorem of Nagel \cite{Nag}.
+
+\section{The escape formula without a moment condition}\label{sec:speed}
+
+Assume $0<\lambda<m_p$. Give the root an extra parent. Write $X$ for the quenched probability, starting at the root, of never hitting that parent. With $X_i$ the escapes in the child trees, we have
+\begin{equation}\label{eq:rec}
+ S=\sum_{i=1}^\nu X_i,\qquad X=T(S),\qquad T(s)=\frac{s}{\lambda+s}.
+\end{equation}
+Indeed, the first step leads to the parent with relative weight $\lambda$ and to a successful excursion through child $i$ with relative weight $X_i$. A returning excursion restarts the experiment. Starting at depth $n$ with escape one and iterating toward the root gives the probability of reaching that level before the parent. These wired escapes decrease to $X$. By transience \cite{Lyons}, $0<X<1$ almost surely. For infinite mean one first keeps at most $K$ children at each vertex with $\E(\nu\wedge K)>\lambda$ and uses monotonicity of the wired recursion.
+
+If the minimum offspring is $d$, the essential infimum of $X$ equals
+\begin{equation}\label{eq:bottom}
+                            x_*=(1-\lambda/d)_+ .
+\end{equation}
+Comparison with a regular tree gives the lower bound. With positive probability the first $n$ generations of reproduction all have degree $d$, so the escape is at most the $n$th iterate of $x\mapsto T(dx)$ from one. These iterates decrease to $x_*$.
+
+Put $a=\lambda-1$ and define
+\[
+ \tau(x,y)=x+y-xy,\qquad D(x,y)=a+\tau(x,y),\qquad
+ F_c(x,y)=\frac{xy-c\tau(x,y)}{D(x,y)} .
+\]
+For $x,y$ in the escape range, $D(x,y)\ge\min(1,\lambda)\max(x,y)$. Indeed for $\lambda\le1$ use $x,y\ge1-\lambda$ in $D=x+a+y(1-x)$ and its symmetric form.
+
+\begin{proposition}\label{prop:speed}
+For an independent copy $Y$ of $X$,
+\begin{equation}\label{eq:speed}
+ v_p(\lambda)=\frac{N}{Z},\qquad
+ N=\E\frac{XY}{D(X,Y)},\qquad Z=\E\frac{\tau(X,Y)}{D(X,Y)}.
+\end{equation}
+In particular $0<v_p(\lambda)<1$ and $v_p(\lambda)$ is the unique $c$ with $\E F_c(X,Y)=0$.
+\end{proposition}
+
+For finite mean the relevant results are the speed formula of Aïdékon \cite{Aid}, its symmetric form in Rousselin \cite[Eq.~(4.8)]{Rou}, and the extension to small biases in \cite[Theorem~2.2]{Kort}. We give the stationarity argument to cover arbitrary mean. The marked ray and the re-rooting operations follow the stationary environment construction in \cite{Aid,Lin}.
+
+\begin{proof}
+Join the roots of two independent trees $A,B$ of law $\mathrm{GW}(p)$. Mark a ray in $B$ starting at its root, choosing each successive child with probability proportional to its escape. The current vertex is the root of $A$, and the parent direction at every vertex points toward the marked end. Use unlabelled children, or forget their order after each move. Write $X=X(A)$, $Y=X(B)$, $S_A,S_B$ for the corresponding sums in \eqref{eq:rec}, and $\nu=\nu(A)$. Weight this probability law by
+\[
+ W=\frac{(\nu+\lambda)Y}{a+Y+S_A}.
+\]
+Its mass is finite. Indeed $a+Y+S_A\ge(Y+S_A)/2$, and by exchangeability conditional on $\nu$,
+\[
+ \E\frac{\nu Y}{a+Y+S_A}=\E\frac{S_A}{a+Y+S_A}.
+\]
+We will use repeatedly that
+\begin{equation}\label{eq:D}
+ D(X,Y)=(1-X)(a+Y+S_A)=(1-Y)(a+X+S_B).
+\end{equation}
+
+Re-root the environment after a step of the walk. For a step to child $i$ of $A$ the outgoing density is $Y/(a+Y+S_A)$. The chosen subtree becomes the new forward tree. The old $B$ occupies its place among the children of the new backward root, and the marked ray passes through this child. Exchanging the two independent subtrees and summing over the placements gives, in the \emph{new} names, the incoming density
+\[
+ \frac{S_B}{a+X+S_B}=\frac{(\lambda+S_A)Y}{a+Y+S_A}.
+\]
+Indeed the summands have numerators equal to the individual child escapes, so division by their sum is precisely the conditional rule for the first marked edge.
+
+For a step toward $B$, let $Y_j$ be the escape of its first marked child. Including the probability of this choice, the outgoing density is
+\[
+ \frac{\lambda Y}{a+Y+S_A}\frac{Y_j}{S_B}
+      =\frac{(1-X)Y_j}{a+X+S_B}.
+\]
+Now the old $A$ replaces this child and the marked child tree becomes the new backward tree. The rest of the marked ray has its original conditional law there. In the new names each placement $i$ contributes $(1-X_i)Y/(a+Y+S_A)$. Their sum and the previous incoming density add to $W$, proving stationarity after normalization.
+
+For ergodicity let $h$ be the conditional probability of a shift-invariant path event given the environment. Along the stationary chain its successive values are a bounded stationary martingale. Thus $h$ agrees across every possible move almost surely, since each edge has positive probability. To remove the backward tree, use the equivalent probability with density proportional to
+\[
+                    Q=\frac{S_A Y}{a+Y+S_A}=\frac{\lambda XY}{D(X,Y)}.
+\]
+It is stationary for always moving forward with probabilities $X_i/S_A$. In the forward exchange above the extra factor $X_i$ becomes $X$ and the incoming density is $XS_B/(a+X+S_B)=Q$.
+
+Approximate $h$ in $L^1$ of this last probability by functions of the marked, oriented ball of radius $r$ at the current vertex. After $r+1$ forward moves such a ball lies inside the initial $A$ and its orientation is determined by the path. Averaging the approximant over these moves gives a function of $A$ alone with at most the original approximation error, by stationarity and invariance of $h$. Hence $h$ depends only on $A$. Equivalence to the original product law now gives $h(A)=h(A_i)$ for every child almost surely. For $p=\delta_1$ the forward tree is deterministic. Otherwise, conditional on at least two children the first two child trees are independent, forcing the common value to be constant. Martingale convergence proves ergodicity.
+
+The ergodic theorem for the signed height increments, positive away from the marked end, gives mean
+\[
+ \frac{\E[(\nu-\lambda)Y/(a+Y+S_A)]}
+      {\E[(\nu+\lambda)Y/(a+Y+S_A)]}.
+\]
+Indeed the conditional drift is $(\nu-\lambda)/(\nu+\lambda)$ and the differences between the increments and these drifts are bounded martingale differences. On paths avoiding the initial parent, signed height from the starting point is distance in $A$. Equivalence of the initial laws gives this speed on the event of avoiding the parent for almost every forward tree. The same statement holds simultaneously in all descendant trees. In the original walk, apply the Markov property at every deterministic time and use transience to take the departure from the root after its last visit. Finally exchangeability and \eqref{eq:D} turn the last numerator and denominator into $\lambda N$ and $\lambda Z$.
+\end{proof}
+
+\section{The two positive comparisons}\label{sec:positive}
+
+\subsection{The zero-speed range}
+
+For completeness, $v_p(\lambda)=0$ when $\lambda\ge m_p$. Give each edge ending at level $j$ conductance $\lambda^{-j}$, and let $\pi$ be the reversible measure given by incident conductance. The level sizes divided by $m_p^j$ form a nonnegative martingale and hence are almost surely bounded. Consequently $\pi(B_n)=O(n+1)$ for the ball of radius $n$. To verify the speed claim, let $P$ be the transition operator on $\ell^2(\pi)$ and $S_n$ a simple symmetric walk on the integers starting at zero. The identity
+\[
+                  P^n=\E[T_{|S_n|}(P)],\qquad T_j(\cos x)=\cos(jx),
+\]
+follows from the scalar identity on $[-1,1]$ and the spectral theorem. Each Chebyshev polynomial here has operator norm at most one and propagation distance at most its degree. Applying the identity between the indicator of the root and that of the vertices at distances in $[\eps n,n]$ bounds the quenched probability of $|W_n|\ge\eps n$ by
+$\sqrt{\pi(B_n)/\pi(\mathrm{root})}\,\Prob(|S_n|\ge\eps n)$. This is summable for every $\eps>0$, proving zero speed. Thus all that remains in Theorem~\ref{th:st} is the common transient range.
+
+\subsection{Generating functions and Laplace transforms}
+
+Fix $0<\lambda<m_p$ and write $u_p(t)=\E_p e^{-tX}$. If $p\pgf q$, then
+\begin{equation}\label{eq:lap}
+ u_p(t)\ge u_q(t)\qquad(t>0),
+\end{equation}
+strictly for distinct laws. In fact the transform of a sum of offspring-many independent variables with transform $u$ is $f_p(u(t))$, preserving the order in both arguments. The map $S\mapsto T(S)$ also preserves this comparison, by
+\[
+ e^{-tT(s)}=e^{-t}\left(1+\sum_{j\ge1}\frac{(t\lambda)^j}{j!(\lambda+s)^j}\right),
+ \qquad
+ \frac1{(\lambda+s)^j}=\int_0^\infty\frac{r^{j-1}e^{-r(\lambda+s)}}{(j-1)!}\,dr.
+\]
+Iterate from the wired boundary and take limits. For strictness apply the argument once more at the limit. The function $u_q$ ranges over $(0,1)$ and distinct ordered generating functions differ strictly on an open interval. The $j=1$ term alone gives strict inequality for every $t>0$.
+
+Direct differentiation gives
+\begin{equation}\label{eq:P}
+ \partial_x F_c(x,y)=\frac{P_c(y)}{D(x,y)^2},\qquad
+ P_c(y)=y(a+y)-ac(1-y).
+\end{equation}
+For $\lambda<1$ and $0<c<1$, this polynomial is positive for $1-\lambda\le y<1$, and for $\lambda=1$ it equals $y^2$. For $\lambda>1$ it is strictly increasing on $[0,1]$. At the common lower bound $x_*=(1-\lambda/d)_+$, the condition $P_c(x_*)\ge0$ is precisely $c\le c_d(\lambda)$.
+
+Take $c=v_p(\lambda)$. Whenever the sign condition holds, $F_c(x,y)$ at fixed $y<1$ is a constant minus
+\[
+                 \frac{P_c(y)}{(1-y)^2}\frac{1}{x+(a+y)/(1-y)}.
+\]
+Thus \eqref{eq:lap} allows us to replace each independent $p$-escape by a $q$-escape, increasing the expectation. The comparison is strict if $P_c(Y)>0$ with positive probability for $Y$ of law under $p$. The only possible obstruction would be $Y=x_*$ almost surely and $P_c(x_*)=0$. Then $p$ is concentrated at $d$ by \eqref{eq:rec}, $d>\lambda>1$, and the regular-tree speed $(d-\lambda)/(d+\lambda)$ is strictly below $c_d(\lambda)$. This excludes the obstruction. The initial expectation vanishes, so \eqref{eq:speed} proves the desired strict comparison. For $d\ge2$ the inequality $c_d(\lambda)\ge1$ holds for $1<\lambda\le d^2/(2d-1)$. This proves the positive assertions of Theorem~\ref{th:pgf}, and also Theorem~\ref{th:st} for $\lambda\le1$.
+
+\subsection{Stochastic order above bias one}
+
+The sign in \eqref{eq:P} can fail for a fixed $y$ even though the derivative averaged over $y$ stays positive. We first prove Theorem~\ref{th:real}. The following elementary inequality controls how taking a sum changes a tilted distribution.
+
+\begin{lemma}\label{lem:sum}
+Let $A_1,\ldots,A_k$ be independent copies of a positive variable $A$, and $S_k=\sum A_i$, $k\ge2$. Suppose $r$ is positive and decreasing with $x r(x)$ strictly increasing on $(0,\infty)$. For strictly increasing $h$,
+\[
+               \frac{\E[r(S_k)h(S_k)]}{\E r(S_k)}
+                 >\frac{\E[r(A)h(A)]}{\E r(A)}
+\]
+whenever the expectations are finite.
+\end{lemma}
+\begin{proof}
+For $k+1$ positive numbers $x_i$ of sum $s$, consider
+\[
+       \sum_i r(x_i)r(s-x_i)\,[h(s-x_i)-h(x_i)].
+\]
+If each $x_i\le s/2$ the sum is strictly positive. Otherwise let $x_j>s/2$. For every $i\ne j$ the bracket is at least $h(x_j)-h(s-x_j)>0$, while $r(x_i)\ge r(s-x_j)$ and $r(s-x_i)\ge r(2x_j)>r(x_j)/2$. The $k$ positive terms outweigh the single negative term. Apply this pointwise to $k+1$ independent copies and average.
+\end{proof}
+
+Apply Lemma~\ref{lem:sum} to $A=X/a$ with
+\[
+            y=\frac{x}{1+x},\quad
+            r_s(x)=1-y^s,\quad
+            h_s(x)=\partial_s\log r_s(x)=\frac{-\log y}{y^{-s}-1}.
+\]
+Here $h_s$ increases strictly, and $x r_s(x)$ increases strictly because $y^{-s}-1>s(1-y)$. Both $r_s$ and $h_s$ are bounded for fixed $s>0$. Since $\lambda U=S/(a+S)$, we obtain
+\[
+ 1-b_p(s,\lambda)=\frac{\E[1-(\lambda U)^s]}{\E[1-U^s]}
+       =\sum_{k\ge1}p_k\frac{\E r_s(A_1+\cdots+A_k)}{\E r_s(A)} .
+\]
+The logarithmic derivative in $s$ of each ratio with $k\ge2$ is strictly positive by the lemma. Termwise differentiation is justified locally by boundedness of $y^s\log y$. Thus $\partial_s b_p<0$.
+
+To relate orders to biases, we use the logarithmic response inequality of \cite[Lemma~4.2]{Kort}. Here is its short proof. With $Q=-\lambda\log\lambda\,\partial_\lambda$ one has $QU\ge-U\log U$. Indeed this inequality is unchanged on replacing $U$ by $w=\lambda U$. The recursion reads $w/(1-w)=\sum_i U_i/(1-U_i)$. If the inequality holds at the children, then
+\[
+ Qw\ge(1-w)^2\sum_i\frac{U_i}{1-U_i}\frac{-\log U_i}{1-U_i}
+            \ge-w\log w
+\]
+since $U_i\le w$ and $-\log y/(1-y)$ decreases. Start at the wired boundary $U=1/\lambda$, where equality holds. The path estimate of Lemma~\ref{lem:relative} below justifies passing to the derivative at the limit and differentiating the moments. Hence
+\[
+ \lambda\log\lambda\,\partial_\lambda \E U^s
+          \le s\,\partial_s \E U^s.
+\]
+The two differential operators agree on $\lambda^s$, giving the asserted inequality for $b_p$. Stochastic comparison follows by coupling the trees in \eqref{eq:rec}, with strictness from an extra child at the root. For $0<s\le1$ use
+\[
+      U^s=1-\sum_{j\ge1}(-1)^{j+1}\binom{s}{j}
+                                      \left(\frac a{a+X}\right)^j.
+\]
+The coefficients after the minus sign are nonnegative and the first is positive. Applying \eqref{eq:lap} term by term through the gamma integral proves the strict generating function comparison, even when this order fails to compare speeds.
+
+We now give the implication for speed using the argument of \cite[Lemma~3.3]{Kort}. For $\lambda>1$ let $U=X/(a+X)$, $\mu=\E U$ and $b=a\mu/(1-\mu)$. Then $0<U<1/\lambda$ and $0<b<1$. In these coordinates $F_c$ becomes
+\[
+ H_c(u,w)=\frac{auw-c(u+w-(1+\lambda)uw)}{1-\lambda uw}.
+\]
+For any random variable $V\in[0,1/\lambda]$ of mean $\eta>0$,
+\begin{equation}\label{eq:coeff}
+ \E H_c(u,V)=-c\eta+\sum_{n\ge1}\lambda^{n-1}u^n\E[V^{n-1}B_c(V)],
+ \quad B_c(w)=aw-c(1-w)(1-\lambda w).
+\end{equation}
+For $0\le c\le b_\eta=a\eta/(1-\eta)$ all nonconstant coefficients are positive. Indeed $B_c$ increases and $\E B_c(V)\ge\E B_{b_\eta}(V)=\lambda b_\eta(\eta-\E V^2)>0$, so the assertion follows by positive covariance. The series converges uniformly on $[0,1/\lambda]$.
+
+For the lower bound replace two independent copies of $U$ by their common mean $\mu$ in the expectation of $H_c$ at $c=b/(2-b)$. By Jensen's inequality and \eqref{eq:coeff} the expectation decreases to $H_c(\mu,\mu)=F_c(b,b)=0$. The decrease is strict for nonconstant $U$ by the positive quadratic coefficient. Equation~\eqref{eq:rec} shows that $U$ is constant exactly for deterministic offspring.
+
+For the upper bound let $\Prob(G=j)=b(1-b)^{j-1}$ for $j\ge1$. The order comparison just proved implies the geometric moment bound of \cite[Lemma~3.2]{Kort},
+\[
+        \E U^n\le\frac{b}{\lambda^n-1+b}=\E(\lambda^{-G})^n\qquad(n\ge1).
+\]
+The means agree, so in the expectation of $H_c$ with $0\le c\le b$ we can replace the two independent copies of $U$ successively by $V=\lambda^{-G}$ and its independent copy $V'$ using \eqref{eq:coeff}.
+
+Put $Q_j=(\lambda^j-1)/a$ and $A=\sum_{j\ge1}b(1-b)^{j-1}j/Q_j$. Grouping pairs by $G+G'-1=j$, with $\sum_{i=1}^j\lambda^{-i}=(1-\lambda^{-j})/a$, gives
+\[
+ \E\frac{V}{1-\lambda VV'}=\frac b a,\qquad
+ \E\frac{VV'}{1-\lambda VV'}=\frac{bA}{a\lambda}.
+\]
+Hence the zero of $\E H_c(V,V')$ is
+\begin{equation}\label{eq:geom}
+             v_*=\frac{a A}{2\lambda-(1+\lambda)A}.
+\end{equation}
+Since $Q_j/j$ is the $(j-1)$st moment of a uniform variable on $[1,\lambda]$, Jensen's inequality yields $A\le b(1+\lambda)/(a+2b)$. Thus $v_*\le b(1+\lambda)/(2\lambda-ab)<b$. Taking $c=v_*$ in the moment comparison gives $\E H_c(U,U')<\E H_c(V,V')=0$, strictly because the second moment comparison is strict. Thus $v_p(\lambda)<v_*(b,\lambda)$. For fixed $\lambda>1$ this bound increases strictly in $b$, since $j/Q_j$ decreases strictly in $j$. As $b=b_p(1,\lambda)\le b_p(s,\lambda)$ for $s\le1$, the upper bound in Theorem~\ref{th:real} follows.
+
+For sharpness consider $p_{J,t}=(1-t)\delta_1+t\delta_J$, $0<t<1$. With $t$ fixed and $J$ increasing the escape tends to one at every branching vertex. Indeed, couple the trees increasingly by independent marks of probability $t$, and fix a transient $J_0$. At a mark the sum of child escapes dominates the sum of $J$ independent positive escapes for $J_0$, which diverges almost surely. Thus $U$ tends to $\lambda^{-G}$ for a geometric $G$ of parameter $t$. In particular $b_{p_{J,t}}(s,\lambda)\to t$ and $v_{p_{J,t}}(\lambda)\to v_*(t,\lambda)$. By continuity in $t$ on the transient interval, proved in Section~\ref{sec:variation}, we can choose $t_J$ so that $b_{p_{J,t_J}}(s,\lambda)=b$ exactly for all sufficiently large $J$. Indeed one can first bracket $b$ by any two fixed parameters on opposite sides of it. Strict monotonicity puts $t_J$ between them for large $J$, so $t_J\to b$. Squeezing the escapes between those for the same two fixed parameters gives convergence in law to the geometric model of parameter $b$, by continuity of that model. Equation~\eqref{eq:speed} proves sharpness.
+
+\begin{proof}[Proof of Theorem~\ref{th:st} for $\lambda>1$]
+Couple offspring independently at the vertices in stochastic order. The wired recursion gives $X_p\le X_q$ at the limit, strictly when the root has extra children, since their escapes are positive. Thus the transformed escapes are strictly ordered in mean and weakly ordered in every moment. In \eqref{eq:coeff} take $c=v_p(\lambda)<b_p(1,\lambda)\le b_q(1,\lambda)$. Replacing the two transformed escapes successively strictly increases the expectation from zero. By \eqref{eq:speed}, $v_q(\lambda)>c$.
+\end{proof}
+
+\section{The first variation of speed}\label{sec:variation}
+
+Fix $1<\lambda<m_p$ and put $v=v_p(\lambda)$. A change of the offspring probabilities enters directly at the root and indirectly through every descendant. The indirect terms can be summed using a random variable $M$ on one tree. For a measurable function $B$ of a tree write $B_i$ for its evaluations in the child trees, and set
+\begin{equation}\label{eq:R}
+             \cR B=T'(S)\sum_{i=1}^\nu B_i,\qquad
+             M=\sum_{n\ge0}\cR^n P_v(X).
+\end{equation}
+Here $T'(s)=\lambda/(\lambda+s)^2$. The series converges absolutely in $L^1$, as shown below. For $t\ge0$ define
+\begin{equation}\label{eq:K}
+        u(t)=\E e^{-tX},\qquad
+        K(t)=\frac{e^{-at}}{\lambda Z}\E[M e^{-tX}].
+\end{equation}
+
+\begin{proposition}\label{prop:variation}
+As the offspring law $q$ approaches $p$ in $\ell^1$,
+\begin{equation}\label{eq:variation}
+ v_q(\lambda)-v_p(\lambda)
+ =-2\int_0^\infty K(t)\,[f_q(u(t))-f_p(u(t))]\,dt
+       +O(\|q-p\|_1^2).
+\end{equation}
+The error bound is locally uniform in $\lambda\in(1,m_p)$. Moreover, if $P_v(x_*)<0$ at the essential infimum of the escape, then for some $c>0$
+\begin{equation}\label{eq:negative}
+           \E[M e^{-tX}]\le-c\,u(t)\qquad\text{for all sufficiently large }t.
+\end{equation}
+\end{proposition}
+
+The function $P_v$ comes from varying a single escape in the speed kernel. The tail estimate \eqref{eq:negative} says that a negative sign at the lower endpoint survives the entire response of the tree. This is the part of the formula that will give strict reversals.
+
+\subsection{A contraction on escape laws}
+
+Let $\rho$ be the law of $X$. For a probability $\eta$ on $[0,1]$ write $\cT_p\eta$ for the law obtained from \eqref{eq:rec} with independent child variables of law $\eta$. Write $S_k$ for a sum of $k$ independent variables of law $\rho$, with $S_0=0$. For a continuous function $h$ define
+\[
+ (\cP h)(x)=\sum_{k\ge1}kp_k\,\E[T'(x+S_{k-1})h(T(x+S_{k-1}))].
+\]
+Use $\cP_{q,\eta}$ when the offspring and child laws are $q,\eta$ instead of $p,\rho$.
+
+We record an estimate used throughout. Each variable with law sufficiently close to $\rho$ in weak topology exceeds some fixed $\delta>0$ with probability at least $\delta$. For sums $S_j$ of independent variables in this neighborhood, even with different laws, and every $r>0$,
+\begin{equation}\label{eq:concentration}
+                       \E(1+S_j)^{-r}\le C_r(1+j)^{-r}.
+\end{equation}
+Indeed the number exceeding $\delta$ dominates a binomial variable with parameters $j,\delta$. The probability that this number is less than $\delta j/2$ is exponentially small. In particular the operator above maps continuous functions to continuous functions even at infinite mean.
+
+The weight
+\[
+                    R(x)=\E\frac{Y}{D(x,Y)^2}
+\]
+is continuous and bounded above and away from zero on $[0,1]$. We use the exchange identity behind the contraction in \cite[Eq.~(2.11)]{Ma}. In fact, for an integrable mark $B$ on a tree, write $h_B(x)=\E[B/D(x,X)^2]$. Then
+\begin{equation}\label{eq:exchange}
+ \cP h_B=h_{\cR B},\qquad \cP R(x)=\E\frac{X(1-X)}{D(x,X)^2}\le \theta R(x)
+\end{equation}
+for some $\theta<1$. For the first equality use
+\[
+ \frac{T'(s)}{D(T(s),y)^2}=\frac{1}{\lambda(a+y+s)^2}.
+\]
+The left side of \eqref{eq:exchange} for $h_B$ is thus the expectation of $\sum_i B_i/(\lambda(a+x+S)^2)$ by exchangeability, which gives the right side. The same identity for $B=X$ gives the second equality since $\cR X=X(1-X)$. The strict pointwise bound is uniform by compactness. All expectations converge absolutely by \eqref{eq:concentration}, omitting the distinguished child from the denominator when estimating its mark.
+
+Use the distance
+\[
+        d_R(\eta,\zeta)=\sup_{|g'|\le R}\left|\int g\,d(\eta-\zeta)\right|
+\]
+with $C^1$ tests. This is the usual $1$-Wasserstein distance after changing coordinates by $x\mapsto\int_0^x R(s)\,ds$. In particular it is complete and induces weak convergence. By \eqref{eq:concentration}, $\cP_{q,\eta}R\le\theta_1R$ for some $\theta_1<1$ when $q$ is close to $p$ in $\ell^1$ and $\eta$ lies in a sufficiently small closed $d_R$-ball about $\rho$. Indeed the $k$th conditional term including the factor $k$ is $O(1/k)$, and the finite terms are uniformly continuous in $x$ and the child law. Differentiating along linear mixtures of two child laws in this ball gives
+\[
+          d_R(\cT_q\eta,\cT_q\zeta)\le\theta_1 d_R(\eta,\zeta).
+\]
+To see this, first condition on $k$ and differentiate the product measure along the mixture. The derivative is the integral against $\eta-\zeta$ in one coordinate, summed over the $k$ choices. The derivative in that coordinate of the resulting test, after summing in $k$, is $\cP_{q,\eta_s}g'$ at mixture law $\eta_s$. The estimates just given justify the summation, with constants subtracted from tests.
+
+Since $d_R(\cT_q\rho,\rho)=O(\|q-p\|_1)$, this ball maps into itself for nearby $q$. The local fixed point $\rho_q$ satisfies
+\begin{equation}\label{eq:lip}
+                   d_R(\rho_q,\rho)=O(\|q-p\|_1).
+\end{equation}
+It coincides with the actual escape law. Indeed the wired limit dominates every fixed point in stochastic order. Along the segment from $\rho_q$ to the wired limit the inequality $\cP_{q,\eta_s}R\le\theta_1R$ persists, because $T'(s)R(T(s))=\E[Y/(\lambda(a+Y+s)^2)]$ decreases in $s$. Contraction between the endpoints forces equality. This proof applies to a small change of $\lambda$ with the original weight $R$, since $T'(s)R(T(s))$ is decreasing for each nearby parameter as a product of positive decreasing functions. The change in $\cT_p\rho$ is Lipschitz in the parameter by boundedness of $\partial_\lambda T$.
+
+
+\subsection{The resolvent and the quadratic remainder}
+
+Set $f(x)=\E F_v(x,Y)$. For $C^2$ tests $g$ let
+\[
+ Lg(x)=\sum_{k\ge1} kp_k\,\E\big[g(T(x+S_{k-1}))-g(T(S_{k-1}))\big],
+ \qquad (Lg)'=\cP g'.
+\]
+The series $g'=\sum_{j\ge0}\cP^j f'$ converges in $C^1$. In the norm $\|h\|_R=\sup|h|/R$, \eqref{eq:exchange} gives contraction by $\theta$. Differentiation and $T'\le1/\lambda$, $|T''|\le 2T'/\lambda$ give
+\[
+       \|(\cP h)'\|_R\le(\theta/\lambda)\|h'\|_R+
+                    (2\theta/\lambda)\|h\|_R .
+\]
+This proves the asserted convergence. A primitive $g$ therefore satisfies $g-Lg=f$ up to an additive constant.
+
+Put $\Delta=\rho_q-\rho$ and $w=\|q-p\|_1$. Applying $g$ to the two fixed point equations yields
+\begin{equation}\label{eq:linear}
+ \int (g-Lg)\,d\Delta=
+      \sum_{k\ge1}(q_k-p_k)\E g(T(S_k))+O(w^2).
+\end{equation}
+Indeed for the $p$-term differentiate twice along $\rho+s\Delta$. A mixed derivative in two distinct child variables is $(g\circ T)''$ evaluated at their sum plus the remaining $k-2$ variables. Its expected supremum over those two variables is $O((1+k)^{-3})$ by \eqref{eq:concentration}. Coupling two independent pairs of variables with laws $\rho_q,\rho$ and using the mixed difference formula bounds the quadratic term by
+\[
+              C k(k-1)(1+k)^{-3} d_R(\rho_q,\rho)^2 .
+\]
+Here ordinary distance is bounded by a constant times the changed coordinate distance. The first derivative for a fixed $k$ is bounded by $Ck(1+k)^{-2}d_R(\rho_q,\rho)$ in the same way, giving an $O(w^2)$ error from the $q-p$ term. This proves \eqref{eq:linear} by \eqref{eq:lip}.
+
+Expanding the two independent arguments of $F_v$ gives
+\[
+ v_q(\lambda)-v_p(\lambda)=\frac{2}{Z}\int f\,d\Delta+O(w^2).
+\]
+The mixed difference is again quadratic, and the change of the denominator $Z$ is $O(w)$. All constants here are locally uniform in $\lambda$. In fact \eqref{eq:lip} and its bias analogue give continuity of the escape law, the estimates on $R$ and $\theta$ persist on a small compact interval, and \eqref{eq:concentration} uses a common $\delta$ there.
+
+By \eqref{eq:P}, $f'=h_{P_v(X)}$. Also $\cR$ contracts the weighted $L^1$ norm $\E[R(X)|B|]$ by $\theta$, since
+\[
+               \E[R(X)\cR|B|]=\E[(\cP R)(X)|B|].
+\]
+Thus the series \eqref{eq:R} converges absolutely in $L^1$ and almost surely. By \eqref{eq:exchange} we have $g'=h_M$. In particular
+\[
+        \frac{d}{ds}g(T(s))=\frac1\lambda\E\frac M{(a+X+s)^2},
+        \qquad
+        g(T(s))=\mathrm{const}-\frac1\lambda\E\frac M{a+X+s}.
+\]
+Substitute into \eqref{eq:linear}, taking $(M,X)$ independent of $S_k$, and represent the last reciprocal by its Laplace integral. The constant drops out since $\sum(q_k-p_k)=0$. Fubini's theorem applies since $a>0$ and $\E|M|<\infty$. This proves \eqref{eq:variation}.
+
+\subsection{The sign near the lowest escape}
+
+Suppose $P_v(x_*)<0$ and set $B=X-x_*$. We claim that
+\begin{equation}\label{eq:barrier}
+                     B-\cR B\ge B^2.
+\end{equation}
+At $x_*=0$ this is equality. Otherwise $d>\lambda$ and $T(dx_*)=x_*$. Since $\nu\ge d$,
+\[
+ \cR B\le T'(S)(S-dx_*)=\frac d{\lambda+S}(X-x_*).
+\]
+Now $1-d/(\lambda+S)=(d/\lambda)(X-x_*)$, proving the bound.
+
+By continuity $P_v(X)\le C B^2$ for some $C>0$. Apply the positive operator $\sum_{j=0}^n\cR^j$ and telescope \eqref{eq:barrier} to get $M\le CB$. Returning to $M=P_v(X)+\cR M$ gives
+\[
+                          M\le P_v(X)+CB .
+\]
+Hence $M$ is bounded above almost surely and bounded above by a strictly negative constant on a neighborhood of $x_*$. Under the law tilted by $e^{-tX}$ the escape converges in probability to $x_*$ as $t\to\infty$. This follows by comparing $X\ge x_*+\delta$ to $X<x_*+\delta/2$. We obtain \eqref{eq:negative}, completing Proposition~\ref{prop:variation}.
+
+\section{Strict reversals with matching moments}\label{sec:reverse}
+
+Suppose $p_d>0$ and $v_p(\lambda)>c_d(\lambda)$ with $\lambda>1$. By \eqref{eq:P} this is precisely $P_v(x_*)<0$. We first construct a finite signed perturbation. For an integer $n\ge1$ use the generating polynomial
+\begin{equation}\label{eq:perturb}
+                    H_n(z)=-z^d(1-z)^n .
+\end{equation}
+Write $h_k=[z^k]H_n$ and let $h^+,h^-$ be its positive and negative parts. They have equal nonzero mass $L$ and equal moments of integer orders less than $n$. By \eqref{eq:negative},
+\begin{equation}\label{eq:strict}
+          \int_0^\infty K(t)u(t)^d(1-u(t))^n\,dt<0
+                   \qquad\text{for all sufficiently large }n.
+\end{equation}
+Indeed choose $T_0$ such that $K<0$ for $t\ge T_0$. On $[0,T_0]$ the absolute integral is at most a constant times $(1-u(T_0))^n$. The absolute integral on $[T_0+1,T_0+2]$ is bounded below by a positive constant times $(1-u(T_0+1))^n$, which dominates it.
+
+For fixed large $n$, put
+\[
+              r=(1-\eps)p+\eps h^-/L,\qquad
+              s=(1-\eps)p+\eps h^+/L.
+\]
+For small positive $\eps$ these laws are transient at $\lambda$, as follows by testing a sufficiently large truncation of their means. They have $f_s-f_r=\eps H_n/L<0$ on $(0,1)$. Subtracting the two expansions \eqref{eq:variation} about $p$, the coefficient of $2\eps/L$ in $v_s-v_r$ is the strictly negative integral in \eqref{eq:strict}. For full support we can take $r=p$ and $s=p+\eps h$ for small $\eps$.
+
+\subsection{Perturbations supported on a prescribed set}
+
+Suppose the support of $p$ is $d=k_0<k_1<k_2<\cdots$ with $\sum_{i\ge1}1/k_i=\infty$. Put $\ell_i=k_i-d$ for $i\ge1$. Let $F_n$ be the distribution function of the sum of $n$ independent exponential variables with respective rates $\ell_1,\ldots,\ell_n$. Replace \eqref{eq:perturb} by
+\[
+                           H_n(z)=-z^d F_n(-\log z).
+\]
+This is a polynomial supported on $k_0,\ldots,k_n$. Indeed the Laplace transform of the density is $\prod_{i=1}^n\ell_i/(\ell_i+s)$, whose partial fractions have simple poles at $-\ell_i$. Integration gives a constant plus a linear combination of the $e^{-\ell_i x}$. Also $F_n(x)=O(x^n)$ at zero by integration over a simplex.
+
+For $0<x<y<\infty$ we claim $F_n(x)/F_n(y)\to0$. To see this write $A_n=\sum_{i=1}^n1/\ell_i$ and integrate the divergence of the vector field with components $u_i/\ell_i$ times the joint density over $\{u_i\ge0,\ \sum u_i\le t\}$. The divergence is the density times $A_n-\sum_i u_i$. The coordinate faces contribute zero and on the sloping face $\sum_i u_i/\ell_i\le t/\ell_1$. The integral of the density over that face divided by $\sqrt n$ equals $F_n'(t)$. Thus
+\[
+                    (A_n-t)F_n(t)\le (t/\ell_1)F_n'(t).
+\]
+Since $A_n\to\infty$, integration of the logarithmic derivative proves the claim. Consequently the proof of \eqref{eq:strict} applies with $F_n(-\log u(t))$ in place of $(1-u(t))^n$, by comparing the same two separated intervals. Now $p+\eps h$ is feasible and strictly slower for small $\eps>0$.
+
+For finite-support pairs first replace $p$ by the law of $\nu\wedge J$ for sufficiently large $J$. By \eqref{eq:variation} this preserves the strict speed condition and the new law can be arbitrarily close to $p$. We may take $n$ greater than any prescribed moment order. Finally, whenever $\lambda>d^2/(2d-1)$ we have $c_d(\lambda)<1$. Choose a regular tree of degree $J>d$ so large that $(J-\lambda)/(J+\lambda)>c_d(\lambda)$ and put a sufficiently small positive mass at $d$. Continuity again preserves the strict condition. This proves Theorem~\ref{th:pgf}.
+
+\subsection{A sharp criterion for tails of moment-matched pairs}
+
+We give a general form of the tail assertion. Let $L_j\ge1$ be nondecreasing with $L_{2j}\le C_0 L_j$, put $d_j=jL_j$, and define
+\[
+             J(k)=\max\big(\{0\}\cup\{j\ge1:d_j^2\le k\}\big).
+\]
+The precise criterion for the existence of the reversed pairs in Theorem~\ref{th:mom} with all integer moments equal and $r_k+s_k\le C e^{-cJ(k)}$ is
+\begin{equation}\label{eq:carleman}
+                         \sum_{j\ge1}\frac1{d_j}<\infty .
+\end{equation}
+Taking $L_j=(\log(e+j))^\gamma$ gives the stated result, since $J(k)$ is then comparable to $\sqrt k/(\log(e+k))^\gamma$ for large $k$.
+
+First suppose the sum diverges. Doubling gives $d_i/d_j\le C(1+i/j)^A$ for fixed $C,A$. For any law bounded by $C'e^{-cJ(k)}$ its $j$th moment $m_j$ satisfies $m_j^{1/(2j)}\le C'' d_j$. Indeed
+\[
+      k^j e^{-cJ(k)/2}\le d_{J(k)+1}^{2j}e^{-cJ(k)/2}
+                          \le (C''d_j)^{2j},
+\]
+by taking the supremum of a polynomial times an exponential in $J(k)/j$. The remaining $e^{-cJ(k)/2}$ is summable since $d_i$ grows at most polynomially. The Stieltjes form of Carleman's criterion \cite[Theorem~2]{GDL} gives determinacy.
+
+Now assume \eqref{eq:carleman}. To prescribe both the sign of the generating function and flatness at one, use the analytic function
+\[
+              F(z)=\prod_{j\ge1}\frac{1-z}{1-z+1/d_j},\qquad |z|<1 .
+\]
+The product converges locally uniformly, is bounded by one in modulus, and is strictly positive on $(0,1)$. We show that for any fixed real polynomial $P$, $PF$ has coefficients $O(e^{-cJ(k)})$ for some $c>0$ and all its derivatives vanish at one along the real radius.
+
+Put $u=1-z$, $r=|u|$ and $m=\#\{i:1/d_i\ge4r\}$. Consider the disk
+\[
+                      |w-u|\le\eta r/L_{m+1}
+\]
+with $\eta>0$ a sufficiently small fixed constant. For $i\le m$ the factors $w/(w+1/d_i)$ have modulus at most $1/2$ by the triangle inequality. Write $t_i=1/d_i$. For $i>m$ we estimate the other factors. Since $\Re w\ge-\eta r/L_{m+1}$ and $|w|\ge r/2$,
+\[
+        \left|1+\frac{t_i}{w}\right|^2
+                       \ge 1-\frac{8\eta t_i}{rL_{m+1}}.
+\]
+Here $t_i<4r$, so for small enough $\eta$ the product over these indices has log modulus at most $C\eta\sum_i t_i/(rL_{m+1})\le C'\eta(m+1)$, using $1/r<4d_{m+1}$. The product of the factors $w/(w+t_i)$, including the first $m$, defines a holomorphic function on this disk and is bounded there by $C e^{-c_0m}$ after reducing $\eta$. The bounded polynomial factor changes only $C$.
+
+Cauchy's estimate, again using $1/r<4d_{m+1}$, gives
+\[
+ |(PF)^{(j)}(z)|\le C j!\,[C_1(m+1)L_{m+1}^2]^j e^{-c_0m}
+           \le C j!\,[C_2 j L_j^2]^j\qquad(j\ge1).
+\]
+The second inequality follows from doubling as above. The first bound gives flatness as $z\uparrow1$. For $j\le k/2$ the derivative coefficient of order $k-j$ has magnitude at least $(k/2)^j|[z^k]PF|$. Taking $j=\lfloor\delta J(k)\rfloor$ for a small fixed $\delta>0$ proves the claimed coefficient bound, since $j^2 L_j^2\le\delta^2 k$.
+
+Start now with a finite-support approximation of $p$ as before and multiply \eqref{eq:perturb} by $F(z)$. The extra fixed factor $F(u(t))$ is positive for every $t>0$, so the proof of \eqref{eq:strict} is unchanged. Flatness and absolute summability with every polynomial weight give zero factorial moments of every order and hence zero ordinary moments. Splitting into positive and negative parts produces the required pair, proving \eqref{eq:carleman} as a criterion and completing Theorem~\ref{th:mom}.
+
+\section{Strictness of the bias derivative at infinite mean}\label{sec:bias}
+
+Throughout this section $m_p>1$. We prove Theorem~\ref{th:bias}. For $\lambda>1$, truncating the offspring at $J$ gives locally convergent speeds by Proposition~\ref{prop:variation}. Each truncated speed is decreasing on its transient interval by \cite{Ma,Kort}. Therefore
+\begin{equation}\label{eq:weak}
+                      v_p'(\lambda)\le0\qquad(1<\lambda<m_p)
+\end{equation}
+once differentiability is known. The issue is that even everywhere negative derivatives may converge to zero at an interior point. We first supply the regularity needed below.
+
+\subsection{Derivative bounds for escapes and marks}
+
+Write $\dot X=\partial_\lambda X$, with the tree held fixed. Shmalo \cite[Theorem~1.1]{Sh} proves smoothness in every finite $L^r$ on $(0,m_p)$, including at infinite mean. We need only two derivatives above bias one. The next two lemmas give a direct proof together with the estimates for the mark $M$.
+
+\begin{lemma}\label{lem:relative}
+Almost surely $X$ is continuously differentiable on $(0,m_p)$ and on each compact subinterval
+\[
+          0\le-\dot X/X\le C
+\]
+for a random $C$ having every finite moment. The speed is continuously differentiable on this interval, including across $\lambda=1$.
+\end{lemma}
+
+\begin{proof}
+We use the path estimate from \cite{Sh,Kort}. At finite wired depth let $w=-\lambda\dot X/X$. Differentiating gives
+\[
+                 w=(1-X)\left(1+\sum_i\frac{X_i}{S}w_i\right),
+\]
+with zero boundary values. Iteration writes $w$ as a sum over lengths $j\ge1$ of path averages of products of $1-X$ along the first $j$ steps, using parent endpoints. On a compact interval with upper endpoint $L<m_p$, every such factor on an edge to child $i$ is at most
+\[
+                       \sigma_i=\frac L{L+\sum_{\ell\ne i}X_\ell(L)}
+\]
+using the limiting escapes. For the maximum $B_j$ of products of the $\sigma_i$ over paths of length $j$, independence of a child subtree from its sibling factor gives
+\[
+ \E B_j^r\le \left(\E \sum_{i=1}^\nu \sigma_i^r\right)^j .
+\]
+The base is finite already for $r=2$ by \eqref{eq:concentration} at the fixed law of $X(L)$, and decreases to $p_1<1$. Thus $\sum_j B_j$ has every finite moment by choosing $r$ arbitrarily large. The bound holds on every subtree almost surely. It gives equicontinuity of the wired escapes and uniform convergence to their positive limits on this compact interval. The path averages of each fixed length then converge uniformly, and their tails are dominated by the summable maxima. This proves the assertions on $X$ by a countable exhaustion.
+
+Away from one, differentiation in \eqref{eq:speed} now follows by dominated convergence, since the denominator is bounded away from zero locally. For differentiability across one, put $U_0=\E[1/\nu]<1$. Whenever $L U_0<1$, the wired reciprocal recursion and Cauchy--Schwarz give
+\begin{equation}\label{eq:inverse}
+ \E[1/X(L)]\le (1-L U_0)^{-1},
+ \qquad \frac1{T(S)}=1+\frac L S\le1+\frac L{\nu^2}\sum_i\frac1{X_i}
+\end{equation}
+at bias $L$, by iteration and monotone convergence. Choose $L>1$ sufficiently close to one. In \eqref{eq:speed} the explicit derivatives of the integrands in $\lambda$ are bounded in a neighborhood of one by a constant times $1/X(L)$, since $D\ge \min(1,\lambda)\max(X,Y)$. The terms from differentiating $X,Y$ are bounded by a constant times the sum of their relative derivative bounds, using $|a|\le C_0 D$ and \eqref{eq:P}. Dominated convergence proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:marks}
+On $1<\lambda<m_p$, the mark $M$ of \eqref{eq:R} depends continuously differentiably on $\lambda$ in every finite $L^r$.
+\end{lemma}
+\begin{proof}
+On a compact subinterval of this range the powers of $\cR$ satisfy, for each integer $r\ge1$,
+\begin{equation}\label{eq:powers}
+      \|\cR^j B\|_r\le C_r\theta_r^j\|B\|_r\qquad(\theta_r<1).
+\end{equation}
+For $r=1$ use the weighted contraction following \eqref{eq:linear}. For $r\ge2$ expand $(\cR|B|)^r$. The terms using only one child sum to at most $\lambda^{1-r}\cR|B|^r$. Each pattern using $i\ge2$ distinct children has expectation bounded by $C_r\|B\|_{r-1}^r$. Indeed conditional on degree $k$ omit those $i$ children in the denominator, use independence and \eqref{eq:concentration} to bound the factor from choices and denominators by $C_r k^i(1+k)^{-2r}$, and note that each individual exponent is at most $r-1$. The same bound holds with the bounded weight $R(X)$. Apply this to $B$ replaced by $\cR^{j-1}|B|$. For $\E[R(X)(\cR^j|B|)^r]$ the diagonal contribution is at most $\theta\lambda^{1-r}$ times the preceding weighted moment, and the other terms decay geometrically by induction. Summing this recurrence proves \eqref{eq:powers}, enlarging the rate slightly if necessary.
+
+For a fixed $B\in L^{2r}$ the strong derivative in $L^r$ is
+\[
+       \dot{\cR} B=
+          \left(\frac1\lambda-2\frac{1+\sum_i\dot X_i}{\lambda+S}\right)\cR B.
+\]
+The factor in parentheses is bounded in every finite $L^s$, locally uniformly, and is continuous in those spaces. For example, conditional on $\nu=k$ the $s$th moment of $(\sum_i|\dot X_i|)/(\lambda+S)$ is bounded by
+\[
+ k^{s-1}\sum_{i=1}^k \E|\dot X_i|^s\,\E(\lambda+S_{k-1})^{-s}\le C_s
+ \qquad(s\ge1)
+\]
+using \eqref{eq:concentration} and Lemma~\ref{lem:relative}. Continuity follows by first restricting to bounded degree and then using the uniform higher moments. Likewise $\cR B$ is continuous in $L^{2r}$ by approximation by bounded $B$, \eqref{eq:powers} and the same conditional bounds. The derivative formula now follows by integrating the pointwise derivative on a compact interval and using Hölder's inequality.
+
+Differentiate the series \eqref{eq:R}. Terms with one differentiated operator have norms bounded by
+\[
+        C_r\theta_r^i\theta_{2r}^{j-1-i}\qquad(0\le i<j)
+\]
+for $\cR^i\dot{\cR}\cR^{j-1-i}P_v(X)$, using \eqref{eq:powers}. Terms with the differentiated source are summable by the same estimate on powers and Lemma~\ref{lem:relative}. This justifies the differentiation and proves the lemma.
+\end{proof}
+
+The same differentiation argument applies to the series with source $X(1-X)$ in place of $P_v(X)$. Its sum equals $-\lambda\dot X$, by differentiating \eqref{eq:rec} once and using the contraction \eqref{eq:powers} on the remainder after iteration. Consequently $X$ is $C^2$ in every finite $L^r$ for $\lambda>1$, and so is the speed as a scalar function by \eqref{eq:speed} and $D\ge a>0$.
+
+\subsection{The ranges covered by analytic bias tests}
+
+We first handle $\lambda\le1$ and record a separate analytic test for use in Section~\ref{sec:marked}. Put $V=-\lambda\dot X$, $\Gamma(x)=\E[P_v(Y)/D(x,Y)^2]$ and use $D=D(X,Y)$, $\tau=\tau(X,Y)$. Equations \eqref{eq:rec}, \eqref{eq:speed} give
+\begin{equation}\label{eq:deriv}
+ V=X(1-X)+\cR V,\qquad
+ -\lambda Z v_p'(\lambda)=\lambda\E\frac{XY-v\tau}{D^2}+2\E[V\Gamma(X)].
+\end{equation}
+The recursion here uses the pointwise definition of $\cR$ also for $\lambda\le1$.
+
+For $\lambda\le1$ we recall the argument of \cite[Theorem~2.7]{Kort}. At wired finite depth $B=2V-(1-X)$ satisfies $(\lambda+S)^2 B/\lambda=\nu-\lambda+\sum_i B_i$. Hence $2V\ge1-X$ at the limit. Since $\Gamma\ge0$, substituting in \eqref{eq:deriv} and symmetrizing gives
+\[
+ -\lambda Z v_p'(\lambda)\ge K_1-vK_0,\qquad
+                  K_j=\E[X^j/D].
+\]
+Indeed $2\lambda(XY-v\tau)+(1-X)P_v(Y)+(1-Y)P_v(X)=D(X+Y-2v)$. For fixed $Y$ the function $X/D$ is nondecreasing, so its covariance with $1/X$ is nonpositive and $K_0\le K_1\E[1/X]$. In the degree quotient in the proof of Proposition~\ref{prop:speed}, the conditional weight of $(k-\lambda)/(k+\lambda)$ equals
+\[
+          (k+\lambda)\E\frac{Y}{a+Y+S_k}
+                  =1+(1-\lambda)\E\frac{1-Y}{a+Y+S_k}.
+\]
+This decreases with $k$. By covariance, $v\le 1-2\lambda\E[1/(\nu+\lambda)]<1-\lambda\E[1/\nu]\le1/\E[1/X]$ by \eqref{eq:inverse}. This proves strictness.
+
+For $\lambda>1$ and $p_1=0$ we will also need the analytic test \cite[Theorem~3.7]{Kort}, which gives strict negativity if $24b+10a\ge8$, with $b$ as in Section~\ref{sec:positive}. We detail the applicability to infinite mean. That test starts with \eqref{eq:deriv}, $V\ge X(1-X)$ and the exchange
+\[
+                   \E\frac{VY^2}{D^2}=\E\frac{XY(1-Y)}{D^2}.
+\]
+Indeed exchanging a child and $Y$ gives
+\[
+             \E\frac{(\cR V)Y}{D^2}
+             =\E\frac{V_Y S}{\lambda(a+Y+S)^2}
+             =\E\frac{V_Y X(1-X)}{D^2},
+\]
+where $V_Y$ is the response on the $Y$-tree. Subtract this from $\E[VY/D^2]$ and use the first equation of \eqref{eq:deriv}. All expectations are finite since $D\ge a$ and $V$ is integrable. The rest of the test \cite[Lemma~3.4, Corollary~3.6 and Theorem~3.7]{Kort} uses only the bounded transformed escapes, their geometric moment comparison and scalar inequalities. For $\lambda\ge9/5$ the test holds directly. For $1<\lambda<9/5$ the lower bound $X\ge1-\lambda/2$ gives $b\ge1-\lambda/2$ and $24b+10a\ge14-2\lambda>8$.
+
+
+\subsection{Vanishing of the first variation at a hypothetical zero}
+
+It remains to consider $m_p=\infty$ and $\lambda>1$. Suppose $v_p'(\lambda)=0$. Write
+\[
+                 H_k(\lambda)=\int_0^\infty K(t)u(t)^k\,dt\qquad(k\ge1).
+\]
+These functions are $C^1$ by Lemmas~\ref{lem:relative} and \ref{lem:marks}. Here and below a dot denotes differentiation in the bias at fixed $t$. On compact intervals of biases above one,
+\begin{equation}\label{eq:dom}
+           |K(t)|+|\dot K(t)|\le C(1+t)e^{-a t},\qquad
+                            |\dot u(t)|\le Ct.
+\end{equation}
+
+For any $j,k$ in the support of $p$ we claim
+\begin{equation}\label{eq:vanish}
+                         H_j'(\lambda)=H_k'(\lambda).
+\end{equation}
+By \eqref{eq:weak} the differentiable function $v_p'$ has a local maximum at $\lambda$, so $v_p''(\lambda)=0$. The increment of $v_p$ from $\lambda-h$ to $\lambda+h$ is $o(h^2)$. Take the two laws $p\pm\eps(\delta_j-\delta_k)$ for small positive $\eps$. Both speeds have nonpositive increments over this interval. Subtract \eqref{eq:variation} at its endpoints and use the uniform remainder. The two signs give
+\[
+  2\eps\,\big|(H_j-H_k)(\lambda+h)-(H_j-H_k)(\lambda-h)\big|
+                    \le o(h^2)+C\eps^2.
+\]
+Taking $\eps=\delta h$, dividing by $\delta h^2$ and sending first $h\downarrow0$ and then $\delta\downarrow0$ proves \eqref{eq:vanish}. This argument avoids interchanging two derivatives of the speed with respect to different parameters.
+
+For $t\ge0$ use the variable $z=-\log u(t)$, increasing from zero to infinity, and denote the inverse by $t=t(z,\lambda)$. Set
+\[
+ g(t)=\E[Xe^{-tX}],\qquad
+ \Phi(z,\lambda)=K(t)\frac{u(t)}{g(t)},\qquad
+ H_k(\lambda)=\int_0^\infty e^{-kz}\Phi(z,\lambda)\,dz .
+\]
+At our fixed bias both $\Phi$ and its bias derivative at fixed $z$ are real analytic in $z$ near every finite $z\ge0$. Indeed $u,g,K$ and their bias derivatives are entire in $t$ by boundedness of $X$ and the moment bounds. The inverse has positive finite derivative $u/g$ and $\partial_\lambda t=\dot u/g$. In particular for every fixed $z_0>0$,
+\begin{equation}\label{eq:watson}
+ H_k'(\lambda)=\int_0^{z_0} e^{-kz}\partial_\lambda\Phi(z,\lambda)\,dz
+                           +O((k+1)e^{-(k-1)z_0}).
+\end{equation}
+For the error differentiate the original $t$-integral from $t(z_0,\lambda)$ to infinity and use \eqref{eq:dom} and $u\le e^{-z_0}$ there.
+
+Equation \eqref{eq:watson} gives $H_k'(\lambda)\to0$. Since the support of $p$ is unbounded, \eqref{eq:vanish} forces $H_k'(\lambda)=0$ on that support. If the Taylor expansion of $\partial_\lambda\Phi$ at zero began with $c z^j$, $c\ne0$, then \eqref{eq:watson} would give $H_k'(\lambda)\sim c j! k^{-j-1}$. This follows by integrating the first term and bounding the remainder by a constant times $z^{j+1}$ near zero. Hence every Taylor coefficient vanishes, and analytic continuation along the real axis yields
+\begin{equation}\label{eq:allz}
+                   \partial_\lambda\Phi(z,\lambda)=0\qquad(z\ge0).
+\end{equation}
+
+\subsection{The contribution from escapes close to one}
+
+We continue \eqref{eq:allz} to negative $z$. For real $t$ the map
+$t\mapsto-\log u(t)$ has derivative $g(t)/u(t)>0$ and maps $\mathbb R$
+onto $\mathbb R$, since $X>0$ almost surely. The analyticity argument
+preceding \eqref{eq:watson} therefore applies at every real $z$.
+In particular $\partial_\lambda\Phi(z,\lambda)=0$ also for $z<0$.
+
+Write $t=-s$ with $s>0$, and set
+\[
+  w(s)=\E e^{-s(1-X)},\qquad
+  \E_s B=\frac{\E[B e^{-s(1-X)}]}{w(s)}
+         =\frac{\E[B e^{sX}]}{u(-s)} .
+\]
+By \eqref{eq:rec} and Tonelli's theorem,
+\[
+  \int_0^\infty w(s)\,ds=\E\frac1{1-X}
+     =1+\lambda^{-1}\E S=\infty,
+\]
+since $\E X>0$ and $\E\nu=\infty$. Hence there are arbitrarily large
+$s$ with $w(s)\ge s^{-2}$. All asymptotics below are taken along such
+a sequence, at the fixed bias under consideration. For $B\in L^4$,
+H\"older's inequality gives
+\[
+   \E_s |B| \le w(s)^{-1/4}\|B\|_4,\qquad
+   \E_s[(1-X)|B|]\le
+      \frac{4}{es}w(s)^{-1/4}\|B\|_4 .
+\]
+For the second bound separate $(1-X)e^{-s(1-X)/4}$ before applying
+H\"older's inequality.
+
+Both $(M-\lambda)/(1-X)$ and $\dot X/(1-X)$ have every finite moment.
+Indeed $P_v(1)=\lambda$ and the two recursions give
+\[
+   \frac{M-\lambda}{1-X}
+    =\frac{P_v(X)-P_v(1)}{1-X}+\frac{\sum_i M_i}{\lambda+S},
+   \qquad
+   \frac{\dot X}{1-X}
+    =-\frac{X}{\lambda}+\frac{\sum_i\dot X_i}{\lambda+S}.
+\]
+The polynomial quotient is bounded. For either sum the conditional
+moment estimate in the proof of Lemma~\ref{lem:marks} applies, omitting
+the distinguished child from the denominator. Applying the second tilted bound to these quotients and to the constant one gives
+\[
+ \E_s X=1+O(s^{-1/2}),\qquad
+ \E_s M=\lambda+O(s^{-1/2}),\qquad \E_s|M|=O(1).
+\]
+
+Differentiate at fixed $z=-\log u(-s)$, so $u(-s)=e^{-z}$ stays
+constant. Writing $s'=\partial_\lambda s$ at fixed $z$ gives
+\[
+ s'=-s\,\frac{\E_s\dot X}{\E_s X}=O(s^{1/2}),\qquad
+ \partial_\lambda \E_s B
+   =\E_s[\dot B+B(s\dot X+s'X)]=O(s^{1/2})
+       \quad (B=X,M).
+\]
+Here $\dot B$ and $B\dot X/(1-X)$ belong to $L^4$ by
+Lemmas~\ref{lem:relative} and \ref{lem:marks} and the estimates above.
+The differentiations hold for each finite $s$. The choice of the
+sequence concerns only the resulting bounds at our fixed bias.
+
+Finally
+\[
+  \Phi(z,\lambda)=\frac{e^{as-z}}{\lambda Z}
+                          \frac{\E_s M}{\E_s X}>0
+\]
+for all sufficiently large $s$ on the sequence. Its logarithmic
+derivative at fixed $z$ is $s+O(s^{1/2})$, contradicting
+\eqref{eq:allz}. This proves Theorem~\ref{th:bias}.
+
+
+\section{An analytic comparison for marked trees}\label{sec:marked}
+
+The geometric comparison law in \eqref{eq:geom} has a direct interpretation in the model of Nagel \cite{Nag}. Independently mark each vertex with probability $b\in(0,1)$. A marked vertex has countably many children and the walk always takes the first unvisited child there. Unmarked vertices have a prescribed leafless offspring law of finite mean. Nagel \cite[Theorem~1.4]{Nag} proved strict monotonicity for constant unmarked degree $d$ when $b>1-1/(72ed)$. We remove the restriction on the density. This application uses no interval verification.
+
+\begin{proposition}\label{prop:marked}
+For every $0<b<1$ the speed in the marked model has strictly negative derivative in the parent weight $\lambda>0$ if either all unmarked degrees are one or all unmarked degrees are at least two.
+\end{proposition}
+\begin{proof}
+By \cite[Theorem~1.2]{Nag} replace marked degrees by $J$ and take $J\to\infty$ in the speed. In an increasing coupling the escapes tend to a limit with value one at marks and recursion \eqref{eq:rec} elsewhere. Indeed for one sufficiently large fixed $J_0$ the walk is transient. At a mark the sum of $J$ child escapes dominates a sum of $J$ positive independent escapes for $J_0$, which diverges almost surely. Bounded convergence in \eqref{eq:speed} gives the same formula for the marked limit. The limit agrees with the wired recursion stopped at marks. This is immediate for unary unmarked vertices since the first mark is reached in finite depth almost surely. For unmarked degrees at least two and $\lambda\le1$, both limits are at least $1/2$ by regular-tree comparison. At each unmarked vertex the difference of log escapes contracts by a factor at most $1/2$ since the log derivative $sT'(s)/T(s)=1-T(s)$ is at most $1/2$ on these inputs. More precisely the maximum child log difference bounds the log difference of their sums. Iterating from depth $n$ gives an upper bound $2^{-n}\log 2$ at the root.
+
+For $\lambda>1$, the operator on laws is now the mixture of the unmarked recursion with mass $b$ at one. Its derivative omits the marked term. The identities \eqref{eq:exchange} hold with $\cR=0$ on marks since $X(1-X)=0$ there. The contraction along the segment to the wired limit therefore gives equality. The path proof of Lemma~\ref{lem:relative} now applies to the wired recursion with paths stopped at marks, whose relative derivative is zero. To differentiate the speed across one we may use \eqref{eq:inverse} for the finite-$J$ laws and pass to the limit to get $\E[1/X]\le(1-\lambda(1-b)\E_{\rm unmarked}[1/\nu])^{-1}$ locally about one.
+
+When all unmarked degrees are at least two, apply the analytic tests used in Section~\ref{sec:bias}. For $\lambda\le1$ the drift bound passes to the limit with drift one and reciprocal degree zero at marks. It remains strict since the unmarked degree is finite and at least two with positive probability. Also $2V\ge1-X$ holds with equality at marks. For $\lambda>1$ the exchange identity following \eqref{eq:deriv} and its application hold with the mark terms zero in $V$ and $X(1-X)$. The geometric moment bound passes to the limit from the truncated laws. In the test of \cite[Corollary~3.6]{Kort}, $\E[U(1-\lambda U)]>0$ since at an unmarked root $0<X<1$. Thus the same test applies, and $X\ge(1-\lambda/2)_+$ gives $24b_{\rm eff}+10a\ge8$ with $b_{\rm eff}=a\E U/(1-\E U)$.
+
+For unary unmarked vertices the successive unused paths from a mark to the next marks have independent geometric lengths of parameter $b$. Proposition~\ref{prop:renewal} below proves the conclusion for these lengths. If the starting vertex is unmarked, the walk reaches its first mark almost surely on a finite initial segment. This initial time has no effect on the speed.
+\end{proof}
+
+\subsection{Unary paths with renewal gaps}
+
+Start at a marked root. From each marked vertex, the countably many outgoing paths to the next marks have independent lengths distributed as a positive integer $J$. Length counts edges, and every intermediate vertex has one child. At each visit to a mark the walk takes the first unused path. This includes the geometric model and permits dependence of marks along a path. Write $s_j=\Prob(J>j)$.
+
+\needspace{6\baselineskip}
+\begin{proposition}\label{prop:renewal}
+If $\Prob(J>1)>0$ and
+\begin{equation}\label{eq:nbu}
+                     s_{i+j}\le s_i s_j\qquad(i,j\ge0),
+\end{equation}
+the speed has strictly negative bias derivative at every $\lambda>0$. There are finite two-point gap laws for which the derivative is positive at one.
+\end{proposition}
+
+\begin{proof}
+The tail condition, also called the new better than used property, gives an exponential tail by iterating from any $i$ with $s_i<1$. Put
+\[
+          Q_j=1+\lambda+\cdots+\lambda^{j-1},\qquad U_j=j/Q_j,\qquad
+          A=\E U_J .
+\]
+A trial starts by taking an unused path and stops on returning to its starting mark or reaching the next one. Given length $j$, gambler's ruin from site one gives success probability $1/Q_j$ and expected displacement $U_j$. For $\lambda\ne1$ the mean duration is $1+(1+\lambda)(1-U_j)/a$, by the constant drift $-a/(1+\lambda)$ after the first step. At one the mean duration is $j$ by the usual exit time formula. Successive trials are independent and identically distributed under the joint law of the tree and walk. The strong law gives the speed as expected displacement divided by expected duration, since integrability of trial times makes the unfinished trial negligible almost surely. Thus the speed at one is $1/\E J$ and elsewhere equals
+\[
+                      v=\frac{a A}{2\lambda-(1+\lambda)A},
+\]
+recovering \eqref{eq:geom} for geometric lengths. The sums are locally differentiable term by term since $U_j$ and its first few derivatives are bounded by polynomials in $j$ on compact subintervals of $(0,\infty)$. For $\lambda\ne1$, strict negativity of the derivative is equivalent to
+\[
+                         -a\lambda A'> A-A^2.
+\]
+
+For $j\ge2$ direct differentiation and $Q_j=1+\lambda Q_{j-1}$ give
+\[
+ -a\lambda U_j'-(j-1)(U_{j-1}-U_j)
+  =U_j\frac{(1-U_j)((j-1)a-1+U_j)}{j-U_j}>0.
+\]
+Indeed $j-U_j>0$ and both numerator factors in the fraction have the sign of $a$. For the second factor use $\lambda^{j-1}(j-(j-1)\lambda)<1$ for $\lambda\ne1$, by differentiation. Also $U_i U_j\ge U_{i+j-1}$ by positive covariance of the powers $i-1,j-1$ of a uniform variable on the interval with endpoints $1,\lambda$.
+
+To sum the adjacent differences, let $D_j=U_j-U_{j+1}$ for $j\ge1$, $D_0=0$, and take $J'$ independent of $J$ with the same law. We claim
+\begin{equation}\label{eq:sum-gap}
+             \E[(J-1)D_{J-1}]\ge \E[U_J-U_{J+J'-1}].
+\end{equation}
+Indeed $D_j$ decreases for $j\ge1$ because $x/(e^x-1)$ is convex on the real line with value one at zero, and $U_j$ is a positive multiple of this function at $j\log\lambda$. For convexity on $x>0$ the second derivative has the sign of $(x-2)e^x+x+2$, which is positive by two differentiations. Reflection about zero adds a linear term.
+
+Let $P(z)=\E z^{J-1}$ and $S(z)=(1-P(z))/(1-z)=\sum_{n\ge0}s_{n+1}z^n$. On the left of \eqref{eq:sum-gap} the coefficient of $D_j$ is $[z^{j-1}]P'(z)$. On the right, telescoping gives coefficient $\Prob(J\le j<J+J'-1)=[z^{j-1}]P(z)S(z)$. Their cumulative differences are the coefficients of
+\[
+                    \frac{P'-PS}{1-z}=S^2-S'.
+\]
+The coefficient of $z^n$ is $\sum_{i=0}^n(s_{i+1}s_{n+1-i}-s_{n+2})\ge0$ by \eqref{eq:nbu}. The total difference is zero, and all tails decay exponentially. Summation by parts therefore proves \eqref{eq:sum-gap}. Combining the inequalities gives
+\[
+        -a\lambda A'>\E[(J-1)D_{J-1}]
+              \ge A-\E U_{J+J'-1}\ge A-A^2.
+\]
+
+Finally $U_j=1-(j-1)a/2+(j^2-1)a^2/12+O_j(a^3)$ at one. With $m=\E J$ the speed derivative there is
+\[
+                       v'(1)=\frac{\E J^2-3m^2+2}{6m^2}.
+\]
+By \eqref{eq:nbu}, $\sum_{n\ge0}(n+1)s_n\le(\sum_{n\ge0}s_n)^2=m^2$, hence $\E J^2\le2m^2-m$, giving strict negativity for $m>1$. In particular the geometric derivative is $-(1-b)(1+2b)/6$. The formula at one also applies to any finite-support gap law. Taking $\Prob(J=20)=1/8$ and $\Prob(J=1)=7/8$ gives $\E J^2=407/8$, $m=27/8$ and a positive derivative.
+\end{proof}
+
+\needspace{9\baselineskip}
+\section*{Acknowledgment}
+
+I asked Astra, an AI assistant from OpenAI, to seek substantial open problems in the literature and to strengthen earlier results where possible. Astra identified the offspring comparison problem, developed the proofs, checked the arguments against the recent bias results and drafted this manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Aid}
+E. Aïdékon, Speed of the biased random walk on a Galton--Watson tree,
+\emph{Probab. Theory Related Fields} \textbf{159} (2014), 597--617. \arxiv{1111.4313}.
+
+\bibitem{BF}
+G. Ben Arous and A. Fribergh, Biased random walks on random graphs,
+\emph{Proc. Sympos. Pure Math.} \textbf{91} (2016), 99--153. \arxiv{1406.5076}.
+
+\bibitem{BAFS}
+G. Ben Arous, A. Fribergh and V. Sidoravicius, Lyons--Pemantle--Peres monotonicity problem for high biases,
+\emph{Comm. Pure Appl. Math.} \textbf{67} (2014), 519--530. \arxiv{1111.5865}.
+
+\bibitem{Kort}
+ChatGPT, directed by I. Kortchemski, The speed of biased random walk on leafless Bienaymé trees is monotone,
+\href{https://hexagonmath.org/pdf/2611.00820v1}{Hexagon 2611.00820v1} (2026).
+
+\bibitem{Ma}
+GPT-6 Astra and H. Ma, Monotonicity of the speed of biased random walks on Galton--Watson trees,
+\href{https://hexagonmath.org/pdf/2611.00735v1}{Hexagon 2611.00735v1} (2026), with \href{https://github.com/hengmamath/monotone-speed-biased-RW/blob/main/paper/github.pdf}{full proof and computational supplement}.
+
+\bibitem{JJ}
+T. Johnson and M. Junge, Stochastic orders and the frog model,
+\emph{Ann. Inst. Henri Poincaré Probab. Stat.} \textbf{54} (2018), 1013--1030. \arxiv{1602.04411}.
+
+\bibitem{GDL}
+G. D. Lin, Recent developments on the moment problem,
+\emph{J. Stat. Distrib. Appl.} \textbf{4} (2017), article 5. \arxiv{1703.01027}.
+
+\bibitem{Lin}
+S. Lin, Harmonic measure for biased random walk in a supercritical Galton--Watson tree,
+\emph{Bernoulli} \textbf{25} (2019), 3652--3672. \arxiv{1707.01811}.
+
+\bibitem{Lyons}
+R. Lyons, Random walks and percolation on trees,
+\emph{Ann. Probab.} \textbf{18} (1990), 931--958.
+
+\bibitem{LPP}
+R. Lyons, R. Pemantle and Y. Peres, Biased random walks on Galton--Watson trees,
+\emph{Probab. Theory Related Fields} \textbf{106} (1996), 249--264.
+
+\bibitem{MSZ}
+B. Mehrdad, S. Sen and L. Zhu, The speed of a biased walk on a Galton--Watson tree without leaves is monotonic with respect to progeny distributions for high values of bias,
+\emph{Ann. Inst. Henri Poincaré Probab. Stat.} \textbf{51} (2015), 304--318. \arxiv{1212.3004}.
+
+\bibitem{Nag}
+J. Nagel, Biased random walk on a locally infinite Galton--Watson tree,
+preprint (2026). \arxiv{2610.08181}.
+
+\bibitem{Rou}
+P. Rousselin, Invariant measures, Hausdorff dimension and dimension drop of some harmonic measures on Galton--Watson trees,
+\emph{Electron. J. Probab.} \textbf{23} (2018), no.~46, 1--31. \arxiv{1708.06965}.
+
+\bibitem{Sh}
+Y. Shmalo, Escape, speed and harmonic dimension on Galton--Watson trees,
+preprint (2026). \href{https://doi.org/10.5281/zenodo.25625532}{doi:10.5281/zenodo.25625532}.
+
+\end{thebibliography}
+\end{document}

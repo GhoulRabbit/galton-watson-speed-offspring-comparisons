@@ -1,0 +1,21 @@
+root recursion kernel OK
+forward rerooting OK
+upward rerooting OK
+kernel derivative OK
+kernel exchange OK
+sign threshold OK
+barrier OK
+symmetrization OK
+transformed kernel OK
+transformed coefficients OK
+moment bound OK
+adjacent geometric lengths OK
+at bias one OK
+marked test 1.01 0.02 0.9803055316189255 0.9803055316189263 7.771561172376096e-16
+marked test 1.1 0.25 0.9869597583204247 0.9869597583204227 1.9984014443252818e-15
+marked test 1.7 0.3 0.9016166281409808 0.9016166281409811 3.3306690738754696e-16
+marked test 2 0.7 1.1221831975962506 1.1221831975962508 2.220446049250313e-16
+Algebra and marked-model comparisons passed
+renewal derivative at one OK
+renewal summation identity OK
+Renewal spot checks passed

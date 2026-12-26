@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offspring comparisons for the speed of biased random walk on Galton–Watson trees · Zirun Nie</title>
+<meta name="description" content="We answer the offspring comparison question of Ben Arous, Fribergh and Sidoravicius for all biases on leafless Galton–Watson trees and find the sharp threshold for probability generating function order.">
+<meta name="citation_title" content="Offspring comparisons for the speed of biased random walk on Galton–Watson trees">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/26">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/galton-watson-speed-offspring-comparisons/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/galton-watson-speed-offspring-comparisons/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+
+h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
+</head>
+<body><main>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 1.0</p>
+<h1>Offspring comparisons for the speed of biased random walk on Galton–Watson trees</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University · 26 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/galton-watson-speed-offspring-comparisons/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/galton-watson-speed-offspring-comparisons">Repository</a></nav>
+<p>We answer the offspring comparison question of Ben Arous, Fribergh and Sidoravicius for all biases on leafless Galton–Watson trees and find the sharp threshold for probability generating function order.</p>
+<h2>Original problem</h2>
+<p><a href="https://arxiv.org/pdf/1111.5865#page=3">Ben Arous, Fribergh and Sidoravicius, p. 3</a></p>
+<p>Does stochastic domination of the offspring law increase the speed of biased random walk? Does comparison of probability generating functions suffice?</p><p>Stochastic order gives strict inequality until both speeds vanish. For minimum offspring at least d, probability generating function order gives a uniform comparison precisely for parent weight λ ≤ d²/(2d−1). Beyond this, strict reversals occur even with all positive integer moments equal. The bias derivative is strictly negative also at infinite mean.</p>
+<section lang="zh"><h2>Galton–Watson 树上偏置游走的速度与子代分布</h2><p>无叶随机树上，子代数的随机支配让游走速度严格增加，直至两者都为零。若仅比较概率生成函数，最小子代数至少为 d 时，统一保证速度排序的父边权重恰为 λ≤d²/(2d−1)。超过门槛，即使全部正整数阶矩相同也会反向。无限均值下还证明速度对父边权重的导数严格为负。</p></section>
+<h2>Citation</h2>
+<p class="cite">Zirun Nie. Offspring comparisons for the speed of biased random walk on Galton–Watson trees. Preprint, version 1.0, 26 December 2026. https://github.com/GhoulRabbit/galton-watson-speed-offspring-comparisons/tree/v1.0</p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
+<h2>Finite checks</h2><ul><li><a href="algebra.py">algebra.py</a></li><li><a href="algebra.txt">algebra.txt</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/galton-watson-speed-offspring-comparisons/blob/v1.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+</main></body></html>
